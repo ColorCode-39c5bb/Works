@@ -1,0 +1,36 @@
+{
+"CustomElememt Define": {
+  "prefix": "function",
+  "body": [
+    "import templatePromise from \"../template.js\";",
+    "templatePromise.then((templateDocument)=>{",
+    "	${1:CustomElement}.template = templateDocument.getElementById(\"${2:custom-element}\");",
+    "});",
+    "export default function ${1:CustomElement}(){",
+    "	const _this = Reflect.construct(HTMLElement, [], ${1:CustomElement});",
+    "	_this.initShadowRoot(${1:CustomElement});",
+	"	"
+    "	_this.elements_todo={};",
+    "	return _this;",
+    "}",
+    "Object.setPrototypeOf(${1:CustomElement}.prototype, HTMLElement.prototype); Object.setPrototypeOf(${1:CustomElement}, HTMLElement);",
+    "Object.defineProperty(${1:CustomElement}, \"observedAttributes\", {get: function() {return []}});",
+    "${1:CustomElement}.prototype.connectedCallback = function(){}",
+    "${1:CustomElement}.prototype.attributeChangedCallback = function(name, oldValue, newValue){}",
+    "${1:CustomElement}.prototype.disconnectedCallback = function(){}",
+    "${1:CustomElement}.prototype.adoptedCallback = function(){}",
+    "//${1:CustomElement}.prototype.reactiverender = function(delta, value){",
+	"//	const {}=this.elements_todo;",
+    "//",
+    "//}",
+    "",
+    "//${1:CustomElement}.prototype.RDCLASS = function(elmt){",
+    "//	this.construction = {",
+    "//		",
+    "//	};",
+    "//	return this;",
+    "//}"
+  ],
+  "description": "CustomElememt Define"
+}
+}

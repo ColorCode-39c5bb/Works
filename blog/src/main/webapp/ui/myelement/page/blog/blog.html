@@ -1,0 +1,20 @@
+<body>
+<template id="blog-home">
+<slot name="item-article"></slot>
+<slot name="pagination"></slot>
+<slot name="loadanimation" class="loadanimation">文章加载中...</slot>
+<style>
+::slotted([slot="item-article"]){
+	margin-bottom: 35px !important;
+}
+</style>
+</template>
+<template id="blog-about">
+<slot name="item-about"></slot>
+<style>
+::slotted([slot="item-about"]){
+	margin-bottom: 35px !important;
+}
+</style>
+</template>
+</body>

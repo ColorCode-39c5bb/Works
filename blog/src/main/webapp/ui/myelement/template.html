@@ -1,0 +1,165 @@
+<body>
+<template id="background-image">
+<img src="">
+<slot name="load-animation">
+	<image-load-animation type="spinner"></image-load-animation>
+</slot>
+<style>
+	img, image-load-animation{
+		position: fixed;
+		top: 0px;
+		left: 50%;
+		transform: translate(-50%, 0);
+		z-index: -1;
+		transition: top 0.3s ease-out;
+	}
+</style>
+</template>
+
+
+<template id="navigation-bar">
+<a href="#">
+	<slot name="logo"><not-slotted>未插入LOGO</not-slotted></slot>
+</a>
+<span id="current-page-bar"></span>
+<button id="page-button" style="background-color: transparent; box-shadow: none;">
+	<img class="icon" src="./ui/resource/icon/bars-solid-full.svg">
+</button>
+<slot name="navigation-page"></slot>
+<style>
+	:host{
+		height: 44px;
+		padding: 0 20px !important;
+		width: 100%;
+		display: flex;
+		align-items: center;
+		box-shadow: var(--box-shadow-middle);
+		position: fixed;
+		top: -66px;
+		left: 0px;
+		transition: top 0.3s ease-out;
+		z-index: 1;
+		justify-content: space-between;
+
+		& > *{
+			flex-basis: 10%;
+			text-align: center;
+		}
+	}
+	::slotted(navigation-page:not(:popover-open)) {
+		display: none;
+	}
+	::slotted(navigation-page){
+		width: 80vw; height: 90vh;
+		position: fixed;
+		top: 5vh;
+		left: 10vw;
+		border-radius: 10px;
+	}
+	::slotted(navigation-page)::backdrop{
+		background-color: rgba(0, 0, 0, 50%);
+	}
+</style>
+</template>
+
+
+<template id="article-card">
+<div id="title" style="height: 100px;"></div>
+<div id="preview" style="height: 100px;"></div>
+<div id="tags">
+	<div class="tag"></div>
+</div>
+<img id="cover">
+<style>
+:host{
+	display: block;
+	padding: 20px !important;
+	box-shadow: var(--box-shadow-large);
+	text-align: center;
+	overflow: hidden;
+	position: relative;
+	border-radius: 20px;
+	opacity: 0.8;
+	transition: all 0.2s ease-out;
+	*{
+		transition: all 0.2s ease-out;
+	}
+}
+:host(:hover){
+	cursor: pointer;
+	opacity: 1;
+	#cover{
+		scale: 1.02;
+	}
+}
+#cover{
+	width: 100%;
+	position: absolute;
+	top: 0; left: 0;
+	z-index: -1;
+}
+.tag {
+	display: inline-block;
+	border-radius: 20px;
+	padding: 8px 15px;
+	margin: 0 5px;
+	box-shadow: var(--box-shadow-small);
+	&:hover{
+		color: white;
+	}
+}
+</style>
+</template>
+
+
+<template id="not-slotted">
+	<slot>未插入内容</slot>
+<style>
+:host{
+	width: 100%; height: 100%;
+	text-align: center;
+	color: #666;
+}
+</style>
+</template>
+
+<template id="app-main">
+<slot name="navigation"><not-slotted>未插入导航栏</not-slotted></slot>
+<slot name="main"></slot>
+<slot name="footer"><not-slotted>未插入页脚</not-slotted></slot>
+</template>
+
+<template id="text-typing">
+<span id="input"></span>
+<span id="cursor"></span>
+<style>
+#cursor{
+	display: inline-block;
+	width: 5px;
+}
+</style>
+</template>
+
+<template id="about-card">
+<h2 id="title"></h2>
+<div id="content"></div>
+<style>
+	:host{
+		display: block;
+	    padding: 25px !important;
+	    border-radius: 8px;
+	    box-shadow: var(--box-shadow-middle);
+	}
+	h2 {
+		padding-bottom: 10px;
+	    border-bottom: 1px solid black;
+	}
+	#content > ul{
+		padding-left: 25px;
+	}
+	#content li{
+	    margin-top: 20px;
+	}
+</style>
+</template>
+</body>

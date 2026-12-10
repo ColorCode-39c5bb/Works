@@ -1,0 +1,304 @@
+<body>
+<template id="page-article">
+<h1 id="title" style="text-align: center;"></h1>
+<div id="article-info">
+	<span>作者 <span id="account-nick"></span></span>
+	<span>发布 <span id="create-date"></span></span>
+	<span>更新 <span id="update-date"></span></span>
+	<span><i class="fas fa-eye"></i> <span id="read"></span></span>
+</div>
+<!-- 封面图 -->
+<img id="cover" style="width: 100%; border-radius: 8px;" alt="文章封面">
+<!-- 文章内容 -->
+<div id="content"></div>
+<!-- 文章标签 -->
+<div id="tags"><div class="tag"></div></div>
+<!-- 操作按钮 -->
+<!--<div class="article-actions">
+	<button class="like-btn" :class="{ 'liked': true }">
+		<i class="fas fa-heart"></i> {{ true ? '已赞' : '点赞' }} ({{ article.like }})
+	</button>
+	<button class="share-btn">
+		<i class="fas fa-share-alt"></i> 分享
+	</button>
+	<button class="bookmark-btn" :class="{ 'bookmarked': true }">
+		<i class="fas fa-bookmark"></i> {{ true ? '已收藏' : '收藏' }}
+	</button>
+</div>-->
+<style>
+:host {
+	display: block;
+	padding: 20px !important;
+	& > *{
+		margin: 20px 0;
+	}
+}
+#article-info {
+	display: flex;
+	padding-bottom: 10px;
+	border-bottom: 1px solid black;
+	font-size: smaller;
+	& > *{
+		flex-basis: 25%;
+		text-align: center;
+	}
+	#account-nick{
+		cursor: pointer;
+	}
+}
+#article-info ~ *{
+	padding: 0 10%;
+}
+
+.tag {
+	display: inline-block;
+	border-radius: 20px;
+	padding: 8px 15px;
+	margin: 0 5px;
+
+	cursor: pointer;
+	position: relative;
+	box-shadow: var(--box-shadow-small);
+	transition: all 0.1s ease-in-out;
+
+	&:hover{
+		color: white;
+	}
+	&:active{
+		scale: 0.9;
+	}
+}
+
+.article-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.like-btn.liked {
+	color: #ff4757;
+	border-color: #ff4757;
+}
+</style>
+</template>
+
+
+<template id="page-home">
+	<background-image src="./ui/resource/page-home.png" load-animation="spinner"></background-image>
+	<text-typing id="greeting" typeinterval="200"></text-typing>
+<style>
+#greeting{
+	display: block;
+	align-content: center;
+	text-align: center;
+	height: 100vh;
+	font-size: xxx-large;
+}
+</style>
+</template>
+
+
+<template id="page-about">
+	<slot name="item"></slot>
+<style>
+	:host{
+		display: block;
+		padding: 20px 40px !important;
+	}
+	::slotted([slot="item"]){
+		margin-bottom: 20px !important;
+	}
+</style>
+</template>
+
+
+<template id="page-blog">
+<background-image src="./ui/resource/page-blog.png" load-animation="spinner"></background-image>
+<section id="board">
+	<div id="accounts">
+		<span class="fold-trigger"></span>
+		<span class="account"></span>
+	</div>
+	<textarea name="keyword"></textarea>
+	<div id="tags">
+		<div class="tag">
+			<span></span>
+			<span class="mark"></span>
+		</div>
+		<slot name="loadanimation" class="loadanimation">标签加载中...</slot>
+	</div>
+</section>
+<section id="main">
+	<slot name="content"></slot>
+	<slot name="navigation"></slot>
+</section>
+<style>
+#main{
+	position: relative;
+	::slotted([slot="navigation"]){
+		display: block;
+		position: sticky;
+		bottom: 15vh;
+		left: 7.5%;
+		width: 20%;
+		height: 70vh;
+
+	}
+	::slotted([slot="content"]){
+		display: block;
+		position: absolute;
+		right: 7.5%;
+		width: 60%;
+	}
+	&.global{
+		::slotted([slot="navigation"]){
+			display: none;
+		}
+		::slotted([slot="content"]){
+			width: 85%;
+		}
+	}
+}
+
+#board{
+	height: 100vh; width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: center;
+	justify-content: center;
+	#accounts{
+		height: 40px;
+		flex-basis: 70%;
+		border-radius: 20px;
+		box-shadow: var(--box-shadow-small);
+		text-align: center;
+		z-index: 1;
+		& > *{
+			height: 100%;
+			align-content: center;
+			display: block;
+			cursor: pointer;
+		}
+		.account.account-cur{
+			background-color: silver;
+		}
+
+		.fold-trigger{
+			position: relative;
+			&::before{
+				height: 100%;
+				display: block;
+				align-content: center;
+				position: absolute;
+				top: 0px; right: 20px;
+				content: "▲";
+			}
+		}
+		&.fold{
+			.fold-trigger::before{
+				content: "▼";
+			}
+			*:not(.fold-trigger){
+				display: none;
+			}
+		}
+	}
+	[name="keyword"]{
+		padding: 0 10px;
+		height: 40px;
+		align-content: center;
+		flex-basis: 70%;
+		box-shadow: var(--box-shadow-small);
+		background-color: rgba(255, 255, 255, 0.75);
+		resize: none;
+		border-radius: 20px;
+		margin: 30px 0;
+	}
+	#tags{
+		flex-basis: 50%;
+		text-align: center;
+		.tag {
+			display: inline-block;
+		    border-radius: 20px;
+		    padding: 8px 15px;
+			margin: 0 5px;
+
+		    cursor: pointer;
+		    position: relative;
+		    box-shadow: var(--box-shadow-small);
+			transition: all 0.1s ease-in-out;
+			*:not(.mark){
+				pointer-events: none;
+			}
+
+			&:hover{
+		    	color: white;
+				background-color: silver;
+			}
+
+			&.selected{
+				background-color: silver;
+			}
+
+			.mark{
+			    width: 15px;
+				aspect-ratio: 1;
+			    border: 1px solid black;
+			    border-radius: 50%;
+
+			    position: absolute;
+			    top: -5px;
+			    right: -5px;
+			    font-size: 50%;
+				transition: all 0.1s ease-in-out;
+				&:hover{
+					scale: 1.2;
+				}
+			}
+		}
+	}
+}
+</style>
+</template>
+
+<template id="blog-navigation">
+<img id="avatar"></img>
+<div id="nick"></div>
+<text-typing id="signature" typeinterval="200"></text-typing>
+<nav>
+	<slot><not-slotted>未插入导航项</not-slotted></slot>
+</nav>
+<style>
+:host {
+	padding: 20px 5px !important;
+	border-radius: 10px;
+	text-align: center;
+
+	box-shadow: var(--box-shadow-middle);
+}
+:host > *{
+	margin: 10px 0 !important;
+}
+#avatar{
+	display: inline-block;
+	width: 45%;
+	aspect-ratio: 1 / 1; /* 高度等于宽度 */
+	border: 5px solid white;
+	border-radius: 100%;
+	transition: all 0.2s ease-in-out;
+
+}
+#avatar:hover{
+	width: 49%;
+}
+::slotted(a){
+	display: block;
+	padding: 10px 0 !important;
+	border-radius: 5px;
+}
+::slotted(a:hover){
+	background-color: var(--color-hover);
+}
+</style>
+</template>
+</body>
