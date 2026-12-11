@@ -28,7 +28,7 @@ Object.setPrototypeOf(PageArticle.prototype, HTMLElement.prototype);
 Object.setPrototypeOf(PageArticle, HTMLElement);
 Object.defineProperty(PageArticle, "observedAttributes", {get: function() {return ["value"]}});
 PageArticle.prototype.connectedCallback = function(){
-	this.reactiverender(this.RDCLASS.flag_connectedcallback);
+	//this.reactiverender(this.RDCLASS.flag_connectedcallback);
 }
 PageArticle.prototype.attributeChangedCallback = function(name, oldValue, newValue){
 
@@ -41,14 +41,14 @@ PageArticle.prototype.adoptedCallback = function(){
 }
 PageArticle.prototype.reactiverender = function(delta, value){
 	const {title, create_date, update_date, read, cover, content, tag, account_nick} = this.elements_todo;
-	title.textContent = value.title;
-	create_date.textContent = value.date_create;
-	update_date.textContent = value.date_update;
-	read.textContent = value.read;
+	title.innerHTML = value.title;
+	create_date.innerHTML = value.date_create;
+	update_date.innerHTML = value.date_update;
+	read.innerHTML = value.read;
 	//cover.src = this.reactivedata.cover;
 	content.innerHTML = value.content;
 	tag.reactiverender_for(value.tags, function(tag){
 		this.innerText = tag.name;
 	});
-	account_nick.textContent = value.accounts[0].nick;
+	account_nick.innerHTML = value.accounts[0].nick;
 }

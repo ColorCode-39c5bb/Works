@@ -6,6 +6,7 @@ getTemplate(import.meta.url, "page.html").then((templateDocument)=>{
 export default function PageBlog(){
 	const _this = Reflect.construct(HTMLElement, [], PageBlog);
 	_this.initShadowRoot(PageBlog);
+	_this.shadowRoot.querySelector("background-image").setAttribute("src", "./ui/resource/page-blog.png");
 	const tags=_this.shadowRoot.querySelector("#tags"), keyword=_this.shadowRoot.querySelector("[name='keyword']"), accounts=_this.shadowRoot.getElementById("accounts");
 	accounts.addEventListener("click", function(e){
 		if(!e.target.classList.contains("account")) return;
@@ -27,7 +28,6 @@ export default function PageBlog(){
 		account: _this.shadowRoot.querySelector(".account"),
 		tag: tags.children[0], keyword, accounts
 	};
-	window.router.push("./blog/home");
 	_this.reactiverender(null);
 	return _this;
 }
@@ -35,7 +35,7 @@ Object.setPrototypeOf(PageBlog.prototype, HTMLElement.prototype);
 Object.setPrototypeOf(PageBlog, HTMLElement);
 Object.defineProperty(PageBlog, "observedAttributes", {get: function() {return []}});
 PageBlog.prototype.connectedCallback = function(){
-	this.reactiverender(this.RDCLASS.flag_connectedcallback);
+	window.router.replace("./blog/home");
 }
 PageBlog.prototype.attributeChangedCallback = function(name, oldValue, newValue){
 

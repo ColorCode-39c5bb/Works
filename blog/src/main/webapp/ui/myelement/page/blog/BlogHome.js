@@ -13,8 +13,8 @@ export default function BlogHome(){
 	};
 	_this.addEventListener("click", function(e){
 		if(e.target.tagName != "ARTICLE-CARD") return;
+		window.router.push("./article?id="+e.target.reactivedata.datavalue.id);
 		_this.elements_todo.page_article.reactiverender(e.target.reactivedata.datavalue);
-		window.router.push("./article");
 	});
 	_this.elements_todo.pagination.addEventListener("pagechange", function(e){
 		let page = _this.reactivedata.datavalue.requestbody.page;

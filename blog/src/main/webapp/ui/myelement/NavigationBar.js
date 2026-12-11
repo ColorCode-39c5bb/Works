@@ -20,7 +20,7 @@ export default function NavigationBar(){
 		if(e.clientY > 60) _this.style.top = "-66px";
 	});
 	window.addEventListener("routechange", (e)=>{
-		currentPageBar.innerText = window.history.state.currentPage;
+		currentPageBar.innerHTML = window.history.state.currentPage;
 		navigationpage.hidePopover();
 	});
 	return _this;

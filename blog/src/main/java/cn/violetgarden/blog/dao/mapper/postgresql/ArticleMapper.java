@@ -1,5 +1,7 @@
 package cn.violetgarden.blog.dao.mapper.postgresql;
 
+import java.util.List;
+
 import org.apache.ibatis.annotations.Select;
 
 import cn.violetgarden.blog.controller.postgresql.requestbody.ArticleRequestBody;
@@ -12,5 +14,5 @@ SELECT * FROM public."Article" WHERE id = #{id}
 public Article select_by_id(Long id);
 
 
-public Article[] select_all(ArticleRequestBody arb);
+public List<Article> select_all(ArticleRequestBody arb);
 }

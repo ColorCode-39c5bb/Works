@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,106 +13,132 @@ import java.util.stream.Stream;
 
 import org.apache.ibatis.annotations.SelectProvider;
 import org.apache.ibatis.builder.annotation.ProviderContext;
-import org.apache.ibatis.reflection.factory.DefaultObjectFactory;
-import org.apache.ibatis.reflection.factory.ObjectFactory;
 
 import cn.violetgarden.blog.entity.postgresql.annotation.AssociationKey;
 import cn.violetgarden.blog.entity.postgresql.annotation.PrimaryKey;
 
 public interface AssociationMapper<E0, E1, E2> {
 @SelectProvider(type=SQLProvider.class, method="select_association_by")
-public <T> E2[] select_association_by(T[] t);
-@SelectProvider(type=SQLProvider.class, method="select_entity_by")
-public List<Map<String, Object>> select_entity_by(Object[] t);
+public E2[] select_association_by(Object[] array_e);
+@SelectProvider(type=SQLProvider.class, method="select_entity_by0")
+public E1[] select_entity_by0(E0[] array_e0);
+@SelectProvider(type=SQLProvider.class, method="select_entity_by1")
+public E0[] select_entity_by1(E1[] array_e1);
 
-static ObjectFactory factory = new DefaultObjectFactory();
 static Map<Class<?>, Type[]> cache_generic = new HashMap<>();
-default <R, T> Map<T, List<R>> select_entity_by_mapped(T[] t) throws IllegalAccessException{
-	E2[] e2s = select_association_by(t);
-	Class<?>[] cs = (Class<?>[])cache_generic.get(Stream.of(this.getClass().getInterfaces()).filter(i->cache_generic.get(i)!=null).findFirst().get());
+default <E,R> Map<E, List<R>> select_entity_by(E[] array_e){
+	E2[] e2s = select_association_by(array_e);
+	Type[] array_class = AssociationMapper.cache_generic.get(Stream.of(this.getClass().getInterfaces()).filter(i->AssociationMapper.cache_generic.get(i)!=null).findFirst().get());
+	Map<Class<?>, Field> map_clz__e2_field__association = AssociationMapper.cache_clz_field.get(array_class[2]);
 
-	Object[] r = null; short tfi = -1, rfi = -1;
-	if(t.getClass().getComponentType()==cs[0]){
-		r = select_entity_by(t).stream()
-		.map(map->factory.create(
-			cs[1],
-			Stream.of(cs[1].getDeclaredFields()).filter(filed->filed.getAnnotation(AssociationKey.class)==null).<Class<?>>map(filed->filed.getType()).toList(),
-			List.copyOf(map.values())
-		)).toArray();
-		tfi = 0; rfi = 1;
+	R[] array_r = null;
+	if(array_e.getClass().getComponentType()==array_class[0]){
+		array_r = (R[])select_entity_by0((E0[])array_e);
 	}else{
-		r = select_entity_by(t).stream()
-		.map(map->factory.create(
-			cs[0],
-			Stream.of(cs[0].getDeclaredFields()).filter(filed->filed.getAnnotation(AssociationKey.class)==null).<Class<?>>map(filed->filed.getType()).toList(),
-			List.copyOf(map.values())
-		)).toArray();
-		tfi = 1; rfi = 0;
+		array_r = (R[])select_entity_by1((E1[])array_e);
 	}
-	Map<Object, T> pkvt = Stream.of(t).collect(Collectors.toMap(AssociationMapper::getPrimaryKeyValue, i->i));
-	Map<Object, R> pkvr = Stream.of((R[])r).collect(Collectors.toMap(AssociationMapper::getPrimaryKeyValue, i->i));
-	Map<T, List<R>> retult = Stream.of(t).collect(Collectors.toMap(k->k, v->new ArrayList<R>()));
-	for(E2 e2 : e2s) retult.get(pkvt.get(e2.getClass().getDeclaredFields()[tfi].get(e2))).add(pkvr.get(e2.getClass().getDeclaredFields()[rfi].get(e2)));
+	Field ef = map_clz__e2_field__association.get(array_e.getClass().getComponentType());
+	Field rf = map_clz__e2_field__association.get(array_r.getClass().getComponentType());
+
+	Map<Object, E> pkve = Arrays.stream(array_e).collect(Collectors.toMap(AssociationMapper::getPrimaryKeyValue, i->i));
+	Map<Object, R> pkvr = Arrays.stream(array_r).collect(Collectors.toMap(AssociationMapper::getPrimaryKeyValue, i->i));
+	Map<E, List<R>> retult = Arrays.stream(array_e).collect(Collectors.toMap(k->k, v->new ArrayList<>()));
+	for(E2 e2 : e2s)
+		try {
+			retult.get(pkve.get(ef.get(e2))).add(pkvr.get(rf.get(e2)));
+		} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		}
+	retult.put(null, Arrays.asList(array_r));
 	return retult;
 }
 
-static Map<Class<?>, Field> cache = new HashMap<>();
+static Map<Class<?>, Map<Class<?>, Field>> cache_clz_field = new HashMap<>();
 private static Object getPrimaryKeyValue(Object entity){
 	try {
-		if(cache.containsKey(entity.getClass())) return cache.get(entity.getClass()).get(entity);
-		Field pk = entity.getClass().getDeclaredField(entity.getClass().getAnnotation(PrimaryKey.class).value());
-		cache.put(entity.getClass(), pk);
-		return pk.get(entity);
+		if(AssociationMapper.cache_clz_field.containsKey(entity.getClass())) return AssociationMapper.cache_clz_field.get(entity.getClass()).get(null).get(entity);
+		Field field_primary = entity.getClass().getDeclaredField(entity.getClass().getAnnotation(PrimaryKey.class).value());
+		Map<Class<?>, Field> map_default = new HashMap<>(1);
+		map_default.put(null, field_primary);
+		AssociationMapper.cache_clz_field.put(entity.getClass(), map_default);
+		return field_primary.get(entity);
 	} catch (NoSuchFieldException | IllegalAccessException e) {
 		e.printStackTrace();
 		return null;
 	}
 }
 
+
 public static class SQLProvider{
-public static String select_association_by(ProviderContext context, Object[] t){
-	Class<?>[] cs = Stream.of(((ParameterizedType)Stream.of(context.getMapperType().getGenericInterfaces()).filter(type->type instanceof ParameterizedType&&((ParameterizedType)type).getRawType()==AssociationMapper.class).findFirst().get()).getActualTypeArguments()).map(a->(Class<?>)a).toArray(Class<?>[]::new);
-	AssociationMapper.cache_generic.put(context.getMapperType(), cs);
+public static String select_association_by(ProviderContext context, Object[] array_e){
+	Class<?> class_mapper = context.getMapperType();
+	Class<?>[] array_class = null;
+	if((array_class=(Class<?>[])AssociationMapper.cache_generic.get(class_mapper))==null){
+		array_class = Arrays.stream(
+			((ParameterizedType)Arrays.stream(class_mapper.getGenericInterfaces())
+			.filter(type->type instanceof ParameterizedType && ((ParameterizedType)type).getRawType()==AssociationMapper.class)
+			.findFirst().get()).getActualTypeArguments()
+		).toArray(Class<?>[]::new);
+		AssociationMapper.cache_generic.put(class_mapper, array_class);
+	}
+
+	Map<Class<?>, Field> map_clz__e2_field__association = null;
+	if((map_clz__e2_field__association=AssociationMapper.cache_clz_field.get(array_class[2]))==null){
+		map_clz__e2_field__association = new HashMap<>(2);
+		for(Field field:array_class[2].getDeclaredFields()){
+			AssociationKey ak = field.getAnnotation(AssociationKey.class);
+			if(ak==null) continue;
+			map_clz__e2_field__association.put(ak.value(), field);
+		}
+		AssociationMapper.cache_clz_field.put(array_class[2], map_clz__e2_field__association);
+	}
+
 	String[] format = null;
-	if(t.getClass().getComponentType() == cs[0]){ format = new String[]{
-		"association.\""+cs[2].getSimpleName()+"\"",
-		cs[2].getDeclaredFields()[0].getName(),
-		cs[0].getAnnotation(PrimaryKey.class).value()
-	};}else if(t.getClass().getComponentType() == cs[1]){ format = new String[]{
-		"association.\""+cs[2].getSimpleName()+"\"",
-		cs[2].getDeclaredFields()[1].getName(),
-		cs[1].getAnnotation(PrimaryKey.class).value()
+	if(array_e.getClass().getComponentType() == array_class[0]){ format = new String[]{
+		"association.\""+array_class[2].getSimpleName()+"\"",
+		map_clz__e2_field__association.get(array_class[0]).getName(),
+		array_class[0].getAnnotation(PrimaryKey.class).value()
+	};}else if(array_e.getClass().getComponentType() == array_class[1]){ format = new String[]{
+		"association.\""+array_class[2].getSimpleName()+"\"",
+		map_clz__e2_field__association.get(array_class[1]).getName(),
+		array_class[1].getAnnotation(PrimaryKey.class).value()
 	};}else{
 		//throw new Exception();
 	}
 	return String.format("<script>%s</script>", String.format("""
-		SELECT * FROM %s WHERE %s IN <foreach collection="t" item="i" open="(" close=")" separator=",">#{i.%s}</foreach>
+		SELECT * FROM %s WHERE %s IN <foreach collection="array_e" item="i" open="(" close=")" separator=",">#{i.%s}</foreach>
 	""", format));
 }
-public static String select_entity_by(ProviderContext context, Object[] t){
-	Class<?>[] cs = Stream.of(((ParameterizedType)Stream.of(context.getMapperType().getGenericInterfaces()).filter(type->type instanceof ParameterizedType&&((ParameterizedType)type).getRawType()==AssociationMapper.class).findFirst().get()).getActualTypeArguments()).map(a->(Class<?>)a).toArray(Class<?>[]::new);
-	AssociationMapper.cache_generic.put(context.getMapperType(), cs);
-	String[] format = null;
-	if(t.getClass().getComponentType() == cs[0]){ format = new String[]{
-		"public.\""+cs[1].getSimpleName()+"\"",
-		cs[1].getAnnotation(PrimaryKey.class).value(),
-		cs[2].getDeclaredFields()[1].getName(),
-		"association.\""+cs[2].getSimpleName()+"\"",
-		cs[2].getDeclaredFields()[0].getName(),
-		cs[0].getAnnotation(PrimaryKey.class).value()
-	};}else{ format = new String[]{
-		"public.\""+cs[0].getSimpleName()+"\"",
-		cs[0].getAnnotation(PrimaryKey.class).value(),
-		cs[2].getDeclaredFields()[0].getName(),
-		"association.\""+cs[2].getSimpleName()+"\"",
-		cs[2].getDeclaredFields()[1].getName(),
-		cs[1].getAnnotation(PrimaryKey.class).value()
-	};}
+public static String select_entity_by0(ProviderContext context, Object[] array_e0){
+	Class<?>[] array_class = (Class<?>[])AssociationMapper.cache_generic.get(context.getMapperType());
+	Map<Class<?>, Field> map_clz__e2_field__association = AssociationMapper.cache_clz_field.get(array_class[2]);
 	return String.format("<script>%s</script>", String.format("""
-		SELECT * FROM %s WHERE %s IN (SELECT %s FROM %s WHERE %s IN <foreach collection="t" item="i" open="(" close=")" separator=",">#{i.%s}</foreach>)
-	""", format));
+		SELECT * FROM %s WHERE %s IN (SELECT %s FROM %s WHERE %s IN <foreach collection="array_e0" item="i" open="(" close=")" separator=",">#{i.%s}</foreach>)
+	""", new String[]{
+		"public.\""+array_class[1].getSimpleName()+"\"",
+		array_class[1].getAnnotation(PrimaryKey.class).value(),
+		map_clz__e2_field__association.get(array_class[1]).getName(),
+		"association.\""+array_class[2].getSimpleName()+"\"",
+		map_clz__e2_field__association.get(array_class[0]).getName(),
+		array_class[0].getAnnotation(PrimaryKey.class).value()
+	}));
 }
-
+public static String select_entity_by1(ProviderContext context, Object[] array_e1){
+	Class<?>[] array_class = (Class<?>[])AssociationMapper.cache_generic.get(context.getMapperType());
+	Map<Class<?>, Field> map_clz__e2_field__association = AssociationMapper.cache_clz_field.get(array_class[2]);
+	return String.format("<script>%s</script>", String.format("""
+		SELECT * FROM %s WHERE %s IN (SELECT %s FROM %s WHERE %s IN <foreach collection="array_e1" item="i" open="(" close=")" separator=",">#{i.%s}</foreach>)
+	""", new String[]{
+		"public.\""+array_class[0].getSimpleName()+"\"",
+		array_class[0].getAnnotation(PrimaryKey.class).value(),
+		map_clz__e2_field__association.get(array_class[0]).getName(),
+		"association.\""+array_class[2].getSimpleName()+"\"",
+		map_clz__e2_field__association.get(array_class[1]).getName(),
+		array_class[1].getAnnotation(PrimaryKey.class).value()
+	}));
+}
 }
 
 

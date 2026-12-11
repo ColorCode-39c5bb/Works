@@ -1,5 +1,9 @@
 package cn.violetgarden.blog.service.postgresql.impl;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,23 +19,25 @@ import cn.violetgarden.blog.service.postgresql.ArticleService;
 @Service
 public class ArticleServiceImpl implements ArticleService{
 	@Autowired
-	private ArticleMapper articleMapper;
+	private ArticleMapper mapper_article;
 	@Autowired
-	private Article_Tag_Mapper article_tag_mapper;
+	private Article_Tag_Mapper mapper_article_tag;
 	@Autowired
-	private Account_Article_Mapper account_article_mapper;
+	private Account_Article_Mapper mapper_account_article;
 
 	@Override
 	public Article get_article(Long id) {
-		return articleMapper.select_by_id(id);
+		return mapper_article.select_by_id(id);
 	}
 
 	@Override
-	public Article[] get_articles(ArticleRequestBody arb) throws NoSuchFieldException, IllegalAccessException {
-		Article[] articles = articleMapper.select_all(arb);
-		if(articles.length==0) return articles;
-		article_tag_mapper.select_entity_by_mapped(articles).forEach((article, tags) -> article.setTags(tags.toArray(new Tag[0])));
-		account_article_mapper.select_entity_by_mapped(articles).forEach((article, accounts) -> article.setAccounts(accounts.toArray(new Account[0])));
+	public List<Article> get_articles(ArticleRequestBody arb) throws NoSuchFieldException, IllegalAccessException {
+		List<Article> articles = mapper_article.select_all(arb);
+		if(articles.size()==0) return articles;
+		Map<Article,List<Tag>> map_tags = mapper_article_tag.<Article,Tag>select_entity_by(articles.toArray(new Article[0])); map_tags.remove(null);
+		Map<Article,List<Account>> map_accouts = mapper_account_article.<Article,Account>select_entity_by(articles.toArray(new Article[0])); map_accouts.remove(null);
+		map_tags.forEach((article, tags) -> article.setTags(tags));
+		map_accouts.forEach((article, accounts) -> article.setAccounts(accounts));
 		return articles;
 	}
 }

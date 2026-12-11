@@ -2,10 +2,9 @@
 <template id="page-article">
 <h1 id="title" style="text-align: center;"></h1>
 <div id="article-info">
-	<span>作者 <span id="account-nick"></span></span>
-	<span>发布 <span id="create-date"></span></span>
-	<span>更新 <span id="update-date"></span></span>
-	<span><i class="fas fa-eye"></i> <span id="read"></span></span>
+	<span class="unresizable">作者 <span id="account-nick"></span></span>
+	<span class="unresizable">更新 <span id="update-date"></span></span>
+	<span class="unresizable"><i class="fas fa-eye"></i> <span id="read"></span></span>
 </div>
 <!-- 封面图 -->
 <img id="cover" style="width: 100%; border-radius: 8px;" alt="文章封面">
@@ -13,6 +12,7 @@
 <div id="content"></div>
 <!-- 文章标签 -->
 <div id="tags"><div class="tag"></div></div>
+<p>发布 <span id="create-date"></span></p>
 <!-- 操作按钮 -->
 <!--<div class="article-actions">
 	<button class="like-btn" :class="{ 'liked': true }">
@@ -38,9 +38,9 @@
 	padding-bottom: 10px;
 	border-bottom: 1px solid black;
 	font-size: smaller;
+	text-align: center;
 	& > *{
-		flex-basis: 25%;
-		text-align: center;
+		flex-basis: 100%;
 	}
 	#account-nick{
 		cursor: pointer;
@@ -87,12 +87,14 @@
 	<background-image src="./ui/resource/page-home.png" load-animation="spinner"></background-image>
 	<text-typing id="greeting" typeinterval="200"></text-typing>
 <style>
-#greeting{
+:host{
 	display: block;
 	align-content: center;
 	text-align: center;
 	height: 100vh;
 	font-size: xxx-large;
+	word-break: break-all;
+	padding: 0.5em !important;
 }
 </style>
 </template>
@@ -113,7 +115,7 @@
 
 
 <template id="page-blog">
-<background-image src="./ui/resource/page-blog.png" load-animation="spinner"></background-image>
+<background-image src="" load-animation="spinner"></background-image>
 <section id="board">
 	<div id="accounts">
 		<span class="fold-trigger"></span>

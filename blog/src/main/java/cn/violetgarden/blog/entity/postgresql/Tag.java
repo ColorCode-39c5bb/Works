@@ -1,11 +1,24 @@
 package cn.violetgarden.blog.entity.postgresql;
 
-import cn.violetgarden.blog.entity.postgresql.annotation.AssociationKey;
+import java.util.List;
+
 import cn.violetgarden.blog.entity.postgresql.annotation.PrimaryKey;
 @PrimaryKey("name")
 public class Tag {
     public String name;
-	@AssociationKey(Article.class) private Article[] articles;
+	private List<Article> articles;
+
+	public List<Article> getArticles() {
+		return articles;
+	}
+
+
+
+	public void setArticles(List<Article> articles) {
+		this.articles = articles;
+	}
+
+
 
 	@Override
 	public String toString(){ return String.format(
@@ -33,14 +46,6 @@ Tag{
 
 	public void setName(String name) {
 		this.name = name;
-	}
-
-	public Article[] getArticles() {
-		return articles;
-	}
-
-	public void setArticles(Article[] articles) {
-		this.articles = articles;
 	}
 
 

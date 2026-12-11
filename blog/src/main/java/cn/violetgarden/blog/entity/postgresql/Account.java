@@ -1,6 +1,7 @@
 package cn.violetgarden.blog.entity.postgresql;
 
-import cn.violetgarden.blog.entity.postgresql.annotation.AssociationKey;
+import java.util.List;
+
 import cn.violetgarden.blog.entity.postgresql.annotation.PrimaryKey;
 
 @PrimaryKey("number")
@@ -9,7 +10,7 @@ public class Account {
 	public String number;
 	private Object profile;
 
-	@AssociationKey(Article.class) private Article[] articles;
+	private List<Article> articles;
 	@Override
 	public String toString(){ return String.format(
 """
@@ -58,11 +59,15 @@ Account{
 		this.nick = nick;
 	}
 
-	public Article[] getArticles() {
+
+
+	public List<Article> getArticles() {
 		return articles;
 	}
 
-	public void setArticles(Article[] articles) {
+
+
+	public void setArticles(List<Article> articles) {
 		this.articles = articles;
 	}
 

@@ -20,7 +20,7 @@ import PageBlog from "@/myelement/page/PageBlog.js";
 import Router from "@/Router.js";
 import config_route from "@/config/config_route.js";
 window.router = new Router(config_route);
-window.router.replace("./");
+window.router.render();
 
 import {react} from "@/reactiveframework.js";
 react([

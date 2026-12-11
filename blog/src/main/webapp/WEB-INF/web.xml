@@ -10,30 +10,48 @@
 		<param-name>spring.profiles.active</param-name>
 		<param-value>postgresql</param-value>
 	</context-param>
-    <context-param>
+	<context-param>
 		<param-name>contextConfigLocation</param-name>
 		<param-value>/WEB-INF/spring/root-context.xml</param-value>
-    </context-param>
+	</context-param>
 	<listener>
 		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
 	</listener>
 
 <filter>
-    <filter-name>CorsFilter</filter-name>
-    <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
-    <init-param>
-        <param-name>cors.allowed.origins</param-name>
-        <param-value>*</param-value>
-    </init-param>
-    <init-param>
-        <param-name>cors.allowed.methods</param-name>
-        <param-value>GET,POST,DELETE,PUT,OPTIONS</param-value>
-    </init-param>
+	<filter-name>CorsFilter</filter-name>
+	<filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+	<init-param>
+		<param-name>cors.allowed.origins</param-name>
+		<param-value>*</param-value>
+	</init-param>
+	<init-param>
+		<param-name>cors.allowed.methods</param-name>
+		<param-value>GET,POST,DELETE,PUT,OPTIONS</param-value>
+	</init-param>
 </filter>
 
 <filter-mapping>
-    <filter-name>CorsFilter</filter-name>
-    <url-pattern>/*</url-pattern>
+	<filter-name>CorsFilter</filter-name>
+	<url-pattern>/*</url-pattern>
+</filter-mapping>
+
+<!-- 前端路由回退过滤器 -->
+<filter>
+	<filter-name>FilterFrontendRouter</filter-name>
+	<filter-class>cn.violetgarden.blog.servlet.filter.FilterFrontendRouter</filter-class> <!-- 替换为你的实际包名 -->
+	<init-param>
+		<param-name>fallbackHtml</param-name>
+		<!-- 注意：如果 index.html 在 webapp 根目录，写 /index.html；如果在 WEB-INF 下，写 /WEB-INF/views/index.html -->
+		<param-value>/index.html</param-value>
+	</init-param>
+</filter>
+
+<!-- 拦截所有请求 -->
+<filter-mapping>
+	<filter-name>FilterFrontendRouter</filter-name>
+	<url-pattern>/about/*</url-pattern>
+	<url-pattern>/blog/*</url-pattern>
 </filter-mapping>
 
 	<servlet>

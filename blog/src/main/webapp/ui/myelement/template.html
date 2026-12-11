@@ -21,8 +21,8 @@
 <a href="#">
 	<slot name="logo"><not-slotted>未插入LOGO</not-slotted></slot>
 </a>
-<span id="current-page-bar"></span>
-<button id="page-button" style="background-color: transparent; box-shadow: none;">
+<span id="current-page-bar" class="unresizable" style="flex-basis: 100%;"></span>
+<button id="page-button" style="box-shadow: none;">
 	<img class="icon" src="./ui/resource/icon/bars-solid-full.svg">
 </button>
 <slot name="navigation-page"></slot>
@@ -32,18 +32,17 @@
 		padding: 0 20px !important;
 		width: 100%;
 		display: flex;
-		align-items: center;
+		align-items: stretch;
 		box-shadow: var(--box-shadow-middle);
 		position: fixed;
 		top: -66px;
 		left: 0px;
 		transition: top 0.3s ease-out;
 		z-index: 1;
-		justify-content: space-between;
-
 		& > *{
 			flex-basis: 10%;
 			text-align: center;
+			align-content: center;
 		}
 	}
 	::slotted(navigation-page:not(:popover-open)) {

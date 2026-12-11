@@ -2,5 +2,6 @@
 	"liveServer.settings.root": "/blog/src/main/webapp",
 	"liveServer.settings.mount": [
 		["/blog", "./blog/src/main/webapp"]
-	]
+	],
+	"liveServer.settings.file": "/index.html"
 }

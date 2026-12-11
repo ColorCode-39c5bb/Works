@@ -5,6 +5,7 @@ getTemplate(import.meta.url, "page.html").then((templateDocument)=>{
 export default function PageHome(){
 	const _this = Reflect.construct(HTMLElement, [], PageHome);
 	_this.initShadowRoot(PageHome);
+	_this.shadowRoot.querySelector("background-image").setAttribute("src", "./ui/resource/page-home.png");
 	_this.elements_todo = {
 		greeting: _this.shadowRoot.getElementById("greeting"),
 	};
@@ -12,7 +13,8 @@ export default function PageHome(){
 	_this.reactiverender({
 		greeting: [
 			"Welcome",
-			"There is Not Violet in Garden"
+			"There is Not Violet in Garden",
+			"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTEEEEEEEEEEEEEEEEEE SSSSSSSSSSSSSSSSSSSSSSSS TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 		],
 	});
 	return _this;

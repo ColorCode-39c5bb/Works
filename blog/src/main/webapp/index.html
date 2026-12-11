@@ -20,6 +20,7 @@
 			border: none;
 		}
 		button{
+			background-color: transparent;
 			box-shadow: var(--box-shadow-small);
 			cursor: pointer;
 		}
@@ -32,11 +33,18 @@
 		.loading, :host(.loading){
 			text-align: center;
 			.loadanimation{
+				height: 100%;
 				display: block;
+				align-content: center;
 			}
 			& > *:not(.loadanimation){
 				display: none !important;
 			}
+		}
+		.unresizable{
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 	</style>
 	<script type="importmap">{

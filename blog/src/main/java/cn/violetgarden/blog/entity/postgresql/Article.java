@@ -1,8 +1,8 @@
 package cn.violetgarden.blog.entity.postgresql;
 
 import java.sql.Date;
+import java.util.List;
 
-import cn.violetgarden.blog.entity.postgresql.annotation.AssociationKey;
 import cn.violetgarden.blog.entity.postgresql.annotation.PrimaryKey;
 
 @PrimaryKey("id")
@@ -16,8 +16,8 @@ public class Article {
     private Date date_create;
     private Date date_update;
 
-	@AssociationKey(Tag.class) private Tag[] tags;
-	@AssociationKey(Account.class) private Account[] accounts;
+	private List<Tag> tags;
+	private List<Account> accounts;
 	@Override
 	public String toString(){ return String.format(
 """
@@ -66,13 +66,6 @@ Article{
 		this.date_update = date_update;
 	}
 
-	public Tag[] getTags() {
-		return tags;
-	}
-
-	public void setTags(Tag[] tags) {
-		this.tags = tags;
-	}
 
 	public Long getId() {
 		return id;
@@ -123,13 +116,25 @@ Article{
 	}
 
 
-	public Account[] getAccounts() {
+	public List<Tag> getTags() {
+		return tags;
+	}
+
+
+	public void setTags(List<Tag> tags) {
+		this.tags = tags;
+	}
+
+
+	public List<Account> getAccounts() {
 		return accounts;
 	}
 
 
-	public void setAccounts(Account[] accounts) {
+	public void setAccounts(List<Account> accounts) {
 		this.accounts = accounts;
 	}
+
+
 
 }

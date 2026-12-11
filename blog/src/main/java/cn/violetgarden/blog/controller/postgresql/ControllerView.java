@@ -1,5 +1,7 @@
 package cn.violetgarden.blog.controller.postgresql;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import cn.violetgarden.blog.controller.postgresql.requestbody.ArticleRequestBody;
 import cn.violetgarden.blog.entity.postgresql.Account;
 import cn.violetgarden.blog.entity.postgresql.Article;
+import cn.violetgarden.blog.entity.postgresql.Tag;
 import cn.violetgarden.blog.service.postgresql.AccountService;
 import cn.violetgarden.blog.service.postgresql.ArticleService;
 import cn.violetgarden.blog.service.postgresql.TagService;
@@ -28,13 +31,13 @@ public class ControllerView {
 	}
 
 	@PutMapping("/articles")
-	public Article[] put_articles(@RequestBody ArticleRequestBody arb) throws NoSuchFieldException, IllegalAccessException, InterruptedException{
+	public List<Article> put_articles(@RequestBody ArticleRequestBody arb) throws NoSuchFieldException, IllegalAccessException, InterruptedException{
 		Thread.sleep(2000);
 		return articleService.get_articles(arb);
 	}
 
 	@PutMapping("/tags")
-	public Object[] get_tags(@RequestBody Account[] accounts) throws InterruptedException{
+	public List<Tag> get_tags(@RequestBody Account[] accounts) throws InterruptedException{
 		//延迟3秒
 		Thread.sleep(2000);
 		return tagService.get_tags(accounts);
